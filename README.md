@@ -1,30 +1,16 @@
 # Cre8 Balance - Cannabis, Intentionally
 
-A modern React marketing website for Cre8 Balance, an education-first dispensary focused on intentional cannabis use for wellness and lifestyle integration.
-
-## Brand Colors
-
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Leaf Green | #7CB518 | Primary brand color |
-| Balance Blue | #0077B6 | Secondary / accent |
-| Vital Red | #E53935 | Warm accent |
-| Dark Charcoal | #0B0B0D | Text / headings |
-| Soft Gray | #E5E7EB | Backgrounds |
-
-## Typography
-
-- **Headings:** Montserrat (Google Fonts)
-- **Body:** Inter (Google Fonts)
+Education-first cannabis dispensary website focused on intentional use for wellness and lifestyle integration.
 
 ## Tech Stack
 
-- React 18 + TypeScript
-- Vite (build tool)
-- TailwindCSS (styling)
-- Wouter (routing)
-- Framer Motion (animations)
-- Radix UI + shadcn/ui (components)
+- **React 18** + **TypeScript**
+- **Vite** — build tool
+- **Tailwind CSS** — styling with brand tokens
+- **Wouter** — lightweight client-side routing
+- **Framer Motion** — animations
+- **Radix UI** + **shadcn/ui** — accessible components
+- **Deployed on Netlify**
 
 ## Local Development
 
@@ -33,64 +19,104 @@ npm install
 npm run dev
 ```
 
-The site runs at `http://localhost:5173` by default.
-
-## Building for Production
+Runs at `http://localhost:5173` by default.
 
 ```bash
-npm run build
+npm run build    # TypeScript check + production build → dist/
+npm run preview  # Preview production build locally
 ```
 
-Output goes to the `dist/` folder.
+## Deployment
 
-## Environment Variables
+Automatically deploys to Netlify on push to `main` branch via the `netlify.toml` config.
+
+**Required Netlify environment variables:**
 
 | Variable | Description | Default |
-|----------|-------------|---------|
-| `VITE_SHOW_FULL_SITE` | Set to `true` to show full site instead of Coming Soon page | `false` (shows Coming Soon) |
+|---|---|---|
+| `VITE_SHOW_FULL_SITE` | `true` shows the full site, `false` shows Coming Soon | `false` |
 | `VITE_MOSAIC_GREEN_URL` | External shop redirect URL | `https://mosaic.green/` |
+
+To launch the full site: set `VITE_SHOW_FULL_SITE=true` in Netlify → Site settings → Environment variables, then trigger a redeploy.
 
 ## Project Structure
 
 ```
-src/
-  App.tsx              - Main app with Coming Soon toggle
-  main.tsx             - Entry point
-  index.css            - Main styles + brand variables
-  index.theme.css      - Theme overrides
-  assets/images/       - Logo and image files
-  components/
-    ui/                - shadcn/ui components
-    layout/            - Header, Footer, Layout
-    home/              - Hero, Benefits, CTA sections
-    common/            - SEO, Newsletter
-    modals/            - Age gate modal
-  pages/               - Route pages (Home, Benefits, FAQ, Blog, Contact, etc.)
-  content/             - Blog posts (markdown)
-  lib/                 - Utilities (queryClient, blog, utils)
-  hooks/               - Custom hooks (useToast, useIsMobile)
+├── index.html              # Entry HTML with full SEO meta tags + JSON-LD schema
+├── netlify.toml            # Netlify build config + SPA redirect rule
+├── public/
+│   ├── _headers            # Security & cache headers
+│   ├── robots.txt          # Search engine directives
+│   ├── sitemap.xml         # XML sitemap for all pages
+│   └── cre8-balance-logo.png
+├── src/
+│   ├── config/
+│   │   └── site.ts         # Site-wide config (URL, name, socials, contact)
+│   ├── components/
+│   │   ├── common/         # SEO.tsx, NewsletterBar.tsx
+│   │   ├── layout/         # Header.tsx, Footer.tsx, Layout.tsx
+│   │   ├── home/           # Hero, BenefitsPreview, BlogPreview, ContactForm, CTASection
+│   │   ├── modals/         # AgeGateModal.tsx (21+ verification)
+│   │   └── ui/             # shadcn/ui component library
+│   ├── pages/
+│   │   ├── Home.tsx
+│   │   ├── Benefits.tsx
+│   │   ├── FAQ.tsx
+│   │   ├── Blog.tsx        # Blog index + individual post view
+│   │   ├── Contact.tsx
+│   │   ├── ComingSoon.tsx  # Active default page (controlled by env var)
+│   │   ├── ShopRedirect.tsx
+│   │   └── not-found.tsx
+│   ├── content/            # Markdown blog posts
+│   ├── lib/
+│   │   ├── blog.ts         # Blog post data & markdown parsing
+│   │   ├── queryClient.ts  # TanStack React Query setup
+│   │   └── utils.ts        # clsx + tailwind-merge helper
+│   ├── hooks/
+│   │   ├── use-mobile.tsx
+│   │   └── use-toast.ts
+│   └── assets/images/      # Logo and hero images (imported in components)
 ```
 
-## Pages
+## Brand Colors
 
-1. **Home** - Landing page with hero, benefits preview, blog preview
-2. **Benefits** - Wellness benefits (sleep, stress, focus, recovery)
-3. **FAQ** - Frequently asked questions
-4. **Blog** - Blog listing and individual posts
-5. **Contact** - Contact form
-6. **Coming Soon** - Temporary launch page with embedded Google Form
-7. **Shop Redirect** - Redirects to external Mosaic Green store
+| Color | Hex | Tailwind Token |
+|---|---|---|
+| Leaf Green | `#7CB518` | `primary` |
+| Balance Blue | `#0077B6` | `secondary` |
+| Vital Red | `#E53935` | `accent` |
+| Dark Charcoal | `#0B0B0D` | `charcoal` |
+| Soft Gray | `#E5E7EB` | `surface` |
 
-## Deployment
+## Updating Content
 
-See `DEPLOYMENT_GUIDE.md` for step-by-step Netlify deployment instructions.
+| What to update | File |
+|---|---|
+| Site URL, contact info, social links | `src/config/site.ts` |
+| Coming Soon page content | `src/pages/ComingSoon.tsx` |
+| Homepage hero | `src/components/home/Hero.tsx` |
+| Benefits content | `src/pages/Benefits.tsx` |
+| FAQ questions & answers | `src/pages/FAQ.tsx` |
+| Blog posts | `src/lib/blog.ts` + `src/content/*.md` |
+| Business hours / address | `index.html` (JSON-LD schema) |
+| Sitemap URLs | `public/sitemap.xml` |
+
+## SEO
+
+- Full meta tags, Open Graph, and Twitter Card in `index.html`
+- JSON-LD `LocalBusiness` schema in `index.html`
+- Dynamic per-page SEO via `src/components/common/SEO.tsx`
+- `public/robots.txt` — allows all crawlers, references sitemap
+- `public/sitemap.xml` — all public routes
+
+**Before going live:** update the canonical URL in `index.html`, `public/robots.txt`, `public/sitemap.xml`, and `src/config/site.ts` to match the production domain.
 
 ## External Services
 
-- **Google Lead Gen Form** - Embedded in Coming Soon page
-- **Mosaic Green Shop** - External shop redirect (https://mosaic.green/)
-- **Google Fonts** - Montserrat + Inter loaded via CDN
+- **Google Lead Gen Form** — embedded in `ComingSoon.tsx`
+- **Mosaic Green Shop** — external shop at `https://mosaic.green/` (configurable via env var)
+- **Google Fonts** — Montserrat + Inter via CDN
 
 ## License
 
-Private - All rights reserved.
+Private — All rights reserved.

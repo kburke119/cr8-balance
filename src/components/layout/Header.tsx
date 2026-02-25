@@ -55,9 +55,9 @@ export default function Header() {
             <div className="flex items-center">
             <Link href="/" data-testid="link-home">
               <div className="flex items-center space-x-3">
-                <img 
-                  src="/cre8-balance-logo-new.png" 
-                  alt="Cre8 Balance Logo" 
+                <img
+                  src="/cre8-balance-logo.png"
+                  alt="Cre8 Balance Logo"
                   className="w-12 h-12 object-contain"
                 />
                 <span className="font-heading font-bold text-xl text-charcoal hidden sm:block">

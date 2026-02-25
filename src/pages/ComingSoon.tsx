@@ -1,5 +1,5 @@
 import { Leaf, Mail } from "lucide-react";
-import logoUrl from "@assets/Untitled design (2)_1760632825295.png";
+import logoUrl from "@assets/Untitled design (2).png";
 
 export default function ComingSoon() {
   return (

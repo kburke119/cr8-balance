@@ -27,9 +27,9 @@ export default function ShopRedirect() {
       <main className="min-h-[60vh] grid place-items-center p-8 text-center" data-testid="shop-redirect">
         <div>
           <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white shadow-lg flex items-center justify-center p-3">
-            <img 
-              src="/cre8-balance-logo-new.png" 
-              alt="Cre8 Balance Logo" 
+            <img
+              src="/cre8-balance-logo.png"
+              alt="Cre8 Balance Logo"
               className="w-full h-full object-contain"
             />
           </div>
